@@ -1,0 +1,10 @@
+{
+  "name": "sandscale",
+  "version": "1.0.0",
+  "description": "Connect Sandscale so every coding agent gets its own Firecracker microVM machine.",
+  "mcpServers": {
+    "sandscale": {
+      "httpUrl": "https://mcp.sandscale.dev/mcp"
+    }
+  }
+}
