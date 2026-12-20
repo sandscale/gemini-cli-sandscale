@@ -1,6 +1,6 @@
 # Sandscale for Gemini CLI
 
-Sandscale gives every coding agent its own machine. This extension connects Gemini CLI to the Sandscale remote MCP server, so Gemini can start, run, and stop isolated Firecracker microVM sandboxes and manage workspaces while signed in as you.
+Sandscale gives every coding agent its own machine. This extension connects Gemini CLI to the Sandscale remote MCP server, so Gemini can start, run, and stop isolated Firecracker microVM sandboxes and manage workspaces while signed in as you. It also adds a short context file (`GEMINI.md`), skills that show Gemini when and how to use Sandscale, and commands.
 
 ## Install
 
@@ -8,14 +8,57 @@ Sandscale gives every coding agent its own machine. This extension connects Gemi
 gemini extensions install https://github.com/sandscale/gemini-cli-sandscale
 ```
 
-Gemini CLI will prompt you to sign in to Sandscale and approve the connection. After that, tool calls run as you, follow your plan limits, and appear in your organization's audit log.
+Gemini CLI will prompt you to sign in to Sandscale and approve the connection (or run `/mcp auth sandscale`). After that, tool calls run as you, follow your plan limits, and appear in your organization's audit log.
+
+## What it costs
+
+Sandscale counts awake vCPU-hours: a sandbox's vCPUs times the hours it runs. A 2 vCPU sandbox that runs for 15 minutes uses 0.5 vCPU-hours. The Free plan needs no card and includes 100 a month. Paused time is free and stopping a sandbox ends the count.
+
+## Commands
+
+| Command | What it does |
+| - | - |
+| `/sandscale:batch` | Runs shards or a sweep as a batch and collects every result. |
+| `/sandscale:cleanup` | Stops every sandbox started in this conversation. |
+| `/sandscale:preview` | Starts the project's server in a sandbox and checks it through an exposed port. |
+| `/sandscale:run` | Runs a command or a script in a fresh sandbox and reports the result. |
+| `/sandscale:shell` | Opens a shell in a sandbox that keeps its state between commands. |
+| `/sandscale:status` | Shows your plan, hours left and the sandboxes running now. |
+| `/sandscale:test` | Runs the current project's tests in a new sandbox. |
+| `/sandscale:try` | Forks a sandbox to try several approaches at once. |
+
+## Skills
+
+| Skill | What it does |
+| - | - |
+| `sandscale-batch-runs` | Runs up to 64 commands in one sandbox or up to 500 sandboxes, and collects the results. |
+| `sandscale-browser` | Drives a headless browser in a sandbox with Playwright. |
+| `sandscale-builds` | Runs full builds, installs and Docker in a sandbox sized for them. |
+| `sandscale-desktop` | Uses a Sandscale workstation, a full desktop the agent clicks and types in. |
+| `sandscale-fork-and-try` | Forks a prepared sandbox into children and compares one change per child. |
+| `sandscale-install-deps-safely` | Chooses the network mode, checks the registry presets, and asks before changing the organization's policy. |
+| `sandscale-keep-secrets-in-vault` | Asks you for a secret on a Sandscale page and gives it to a sandbox by reference. |
+| `sandscale-live-preview-port` | Runs a server in a sandbox, exposes its port to you only and checks what it serves. |
+| `sandscale-long-runs` | Runs long jobs in the background and follows their output. |
+| `sandscale-run-tests-in-sandbox` | Uploads the project, installs, runs the tests (as shards for a slow suite), reads the failures, stops the sandbox. |
+| `sandscale-snapshots` | Saves a prepared sandbox as a snapshot to start from again, or forks it into copies. |
+| `sandscale-untrusted-code` | Runs downloaded or generated code in a sandbox with no network unless it needs one. |
+| `sandscale-use-git-connection` | Grants a sandbox one repository through your GitHub connection and opens a pull request. |
+| `sandscale-workspaces` | Works in a workspace or workstation, which keeps its disk between sessions. |
+
+The `sandscale-runner` skill owns one sandbox for one task (a build, a test run, an install, untrusted code), does the work in it and stops it at the end.
+
+## Data
+
+This extension contains Markdown, JSON and TOML only. It runs no code on your computer and adds no hooks. When Gemini calls a Sandscale tool, the request goes to `mcp.sandscale.dev` and runs as you, with your plan and permissions. Secret values are typed by you on a Sandscale page and are never returned to Gemini.
 
 ## Connects to
 
 - Remote MCP: `https://mcp.sandscale.dev/mcp`
 - Docs: https://sandscale.dev/docs/guides/connect-claude-chatgpt
 - Product: https://sandscale.dev/sandboxes/mcp
-- Privacy: https://sandscale.dev/legal/privacy
+- Privacy: https://sandscale.dev/privacy
+- Terms: https://sandscale.dev/terms
 - Support: https://sandscale.dev/support
 - Signup: https://cloud.sandscale.dev/auth/signup
 
@@ -23,4 +66,4 @@ The connector currently answers for the United States region.
 
 ## License
 
-This extension manifest is released under the MIT License. Sandscale the product is a service of Sandscale, Inc.; using it is covered by the [Sandscale terms](https://sandscale.dev/legal/terms).
+This extension is released under the MIT License. It is generated from Sandscale's plugin source; changes made here directly are replaced by the next release. Sandscale the product is a service of Sandscale, Inc.; using it is covered by the [Sandscale terms](https://sandscale.dev/terms).
