@@ -1,6 +1,6 @@
 {
   "name": "sandscale",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Connect Sandscale so every coding agent gets its own Firecracker microVM machine.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
