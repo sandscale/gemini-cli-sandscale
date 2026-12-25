@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/sandscale/plugins/main/assets/icon.svg" width="64" alt="Sandscale">
+
 # Sandscale for Gemini CLI
 
 Sandscale gives every coding agent its own machine. This extension connects Gemini CLI to the Sandscale remote MCP server, so Gemini can start, run, and stop isolated Firecracker microVM sandboxes and manage workspaces while signed in as you. It also adds a short context file (`GEMINI.md`), skills that show Gemini when and how to use Sandscale, and commands.
@@ -12,7 +14,7 @@ Gemini CLI will prompt you to sign in to Sandscale and approve the connection (o
 
 ## What it costs
 
-Sandscale counts awake vCPU-hours: a sandbox's vCPUs times the hours it runs. A 2 vCPU sandbox that runs for 15 minutes uses 0.5 vCPU-hours. The Free plan needs no card and includes 100 a month. Paused time is free and stopping a sandbox ends the count.
+Sandscale counts awake vCPU-hours: a sandbox's vCPUs times the hours it runs. A 2 vCPU sandbox that runs for 15 minutes uses 0.5 vCPU-hours. The Free plan needs no card: 100 a month (up to 15 a day), 3 sandboxes at once, up to 2 vCPU each and sessions of up to 4 hours. Pro includes 1,500 a month, Max 5,000, Team 2,000 per member and Business 3,000 per member. Paused time is free and stopping a sandbox ends the count.
 
 ## Commands
 
@@ -62,6 +64,7 @@ This extension contains Markdown, JSON and TOML only. It runs no code on your co
 - Remote MCP: `https://mcp.sandscale.dev/mcp`
 - Docs: https://sandscale.dev/docs/guides/connect-claude-chatgpt
 - Product: https://sandscale.dev/sandboxes/mcp
+- Pricing: https://sandscale.dev/pricing
 - Privacy: https://sandscale.dev/privacy
 - Terms: https://sandscale.dev/terms
 - Support: https://sandscale.dev/support
