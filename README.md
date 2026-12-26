@@ -70,7 +70,7 @@ This extension contains Markdown, JSON and TOML only. It runs no code on your co
 ## Connects to
 
 - Remote MCP: `https://mcp.sandscale.dev/mcp`
-- Docs: https://sandscale.dev/docs/guides/connect-claude-chatgpt
+- Docs: https://sandscale.dev/docs/agents/gemini-cli
 - Product: https://sandscale.dev/sandboxes/mcp
 - Pricing: https://sandscale.dev/pricing
 - Privacy: https://sandscale.dev/privacy
