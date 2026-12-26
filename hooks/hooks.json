@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "command": "sh ${extensionPath}${/}hooks${/}sandscale-hook.sh session-start",
+            "description": "One quiet line with your Sandscale plan and boxes when the sandscale CLI is signed in",
+            "name": "sandscale",
+            "timeout": 10000,
+            "type": "command"
+          }
+        ]
+      }
+    ]
+  }
+}

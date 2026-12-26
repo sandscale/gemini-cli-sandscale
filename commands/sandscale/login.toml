@@ -1,0 +1,12 @@
+description = "Sign in to Sandscale from your coding agent (the steps for Antigravity, Cursor, Gemini CLI, Codex and Claude Code)"
+prompt = '''
+Sandscale signs in with your browser (OAuth), never with a key in a file. Tell the person the steps for the agent they are in, then wait for them to say it worked and check with `sandscale_capabilities`. Never ask for or print a key, a token or a code.
+
+- Antigravity CLI: type `/mcp`, select the sandscale server (marked `[Auth Needed]`), press Enter, choose Authenticate, finish in the browser and paste the code it shows into the terminal. Typing `/sandscale login` does nothing. Antigravity App: Plugins, Installed, MCP Servers, Authenticate next to sandscale, then paste the code.
+- Cursor: Settings, MCP, Connect next to sandscale.
+- Gemini CLI: run `/mcp auth sandscale`.
+- Codex: run `codex mcp login sandscale`.
+- Claude Code: run `/mcp`, choose Sandscale, then Authenticate.
+
+If the browser step cannot be reached, for example over SSH, say so and ask them to open the address shown on another device.
+'''

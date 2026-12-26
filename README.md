@@ -22,6 +22,7 @@ Sandscale counts awake vCPU-hours: a sandbox's vCPUs times the hours it runs. A 
 | - | - |
 | `/sandscale:batch` | Runs shards or a sweep as a batch and collects every result. |
 | `/sandscale:cleanup` | Stops every sandbox started in this conversation. |
+| `/sandscale:login` | Tells you exactly how to sign in to the Sandscale MCP server in your agent. |
 | `/sandscale:preview` | Starts the project's server in a sandbox and checks it through an exposed port. |
 | `/sandscale:run` | Runs a command or a script in a fresh sandbox and reports the result. |
 | `/sandscale:shell` | Opens a shell in a sandbox that keeps its state between commands. |

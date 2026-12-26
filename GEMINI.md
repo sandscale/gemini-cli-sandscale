@@ -36,6 +36,7 @@ Skills and commands:
 - sandscale-workspaces: Use when work needs a persistent cloud computer that keeps its disk between sessions (a long project, a dev environment the person also opens). Uses Sandscale workspaces instead of short-lived boxes.
 - /sandscale:batch: Run test shards or a sweep as a Sandscale batch and collect every result
 - /sandscale:cleanup: Stop the Sandscale sandboxes started in this conversation
+- /sandscale:login: Sign in to Sandscale from your coding agent (the steps for Antigravity, Cursor, Gemini CLI, Codex and Claude Code)
 - /sandscale:preview: Start this project's server in a Sandscale sandbox and check it through an exposed port
 - /sandscale:run: Run a command or a script in a fresh Sandscale box and report the result
 - /sandscale:shell: Open a shell in a Sandscale box that keeps its state between commands
